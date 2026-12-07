@@ -1,6 +1,6 @@
 # Repos I learned from
 
-Open-source repositories I actually read while building OmniGoat and Comicate, and what I took from each. I copied no code from them: they were reading material, and the lessons went into my own [playbook](https://github.com/ducnguyen2211-a11y/ai-app-development-system).
+Open-source repositories I actually read while building OmniGoat and Comicate, and what I took from each. Most were reading material; one MIT-licensed layout library is vendored and extended in Comicate. The lessons went into my own [playbook](https://github.com/ducnguyen2211-a11y/ai-app-development-system).
 
 ## How large teams work with AI agents
 
@@ -20,23 +20,18 @@ Open-source repositories I actually read while building OmniGoat and Comicate, a
 - **[wcandillon/react-native-skia](https://github.com/wcandillon/react-native-skia)**
   When Skia is worth its bundle size (shaders, blur, masks, particles) and when plain PNG or SVG is enough; how to snapshot a view into a shareable image.
 
-## Comic engines (for Comicate)
+## Comic layout engines (for Comicate)
 
-- **[microsoft/comic-chat](https://github.com/microsoft/comic-chat)**
-  The 1996 original, open-sourced in 2026. I read the panel, avatar and text-rule code to understand the actual rules: when a new panel starts, how the camera zooms, how a figure is built from head and body. Text rules live in per-language resources, so they can be translated without code changes.
-- **[OnionMadder/comic-chat-composer](https://github.com/OnionMadder/comic-chat-composer)**
-  The most useful reference: a pure layout library (events in, panels out, no pixels), clear camera framing rules, and documented differences between the research paper and the shipped program.
-- **[elsewhere-zone/comic-chat-reborn](https://github.com/elsewhere-zone/comic-chat-reborn)**
-  A headless layout engine in pure TypeScript, which confirmed my plan to keep the comic logic free of any UI code; also a good manifest format for characters.
+- **[OnionMadder/comic-chat-composer](https://github.com/OnionMadder/comic-chat-composer)** · MIT
+  The base of Comicate's layout engine: vendored and extended. A pure layout library (events in, panels out, no pixels) for panels, camera framing, speech balloons and reading order.
+- **[elsewhere-zone/comic-chat-reborn](https://github.com/elsewhere-zone/comic-chat-reborn)** · MIT
+  A headless engine in pure TypeScript with no DOM, which confirmed my plan to keep the comic logic free of UI code; text rules with priorities and camera ideas.
+- **[thepont/comic-chat-port](https://github.com/thepont/comic-chat-port)** · MIT
+  Read to cross-check the original text rules against my own rule engine.
 - **[lean-software-production/comic-chat-mcp](https://github.com/lean-software-production/comic-chat-mcp)**
-  An MCP server where a language model writes the comic script and a deterministic engine does the rest: a clean split between what the AI decides and what code guarantees. Ideas only.
-- **[comicchat/comicchat](https://github.com/comicchat/comicchat)**
-  A TypeScript port; its rule table for text → emotion was a useful comparison for my own rule engine.
-- **[theletterf/comic-chat-ai](https://github.com/theletterf/comic-chat-ai)**
-  The idea of an `[emotion:...]` marker at the start of an AI reply: structured output inside free text.
-- **[dkdev24/grues-in-comic](https://github.com/dkdev24/grues-in-comic)**
-  The engine emits semantic events and the UI maps them to panels; emotions as a priority table with one marker per turn and a cooldown.
+  An MCP server where a language model writes the comic script and a deterministic engine does the rest: a clean split between what the AI decides and what code guarantees. Ideas only, no code (no license).
 
+Underlying research: Kurlander, Skelly and Salesin, SIGGRAPH '96, the paper the layout rules come from.
 ## Security
 
 - **[raroque/vibe-security-skill](https://github.com/raroque/vibe-security-skill)**
